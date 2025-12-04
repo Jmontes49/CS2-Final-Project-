@@ -1,17 +1,14 @@
 //
 //  WordBank.cpp
 //  CS2FinalProject
-// WordBank.cpp
+// Handles storing and giving random words by difficulty
 
 #include "WordBank.h"
-#include <fstream>
-#include <cstdlib>
-#include <ctime>
+#include <iostream>
+#include <cstdlib>   // srand, rand
+#include <ctime>     // time
 
-WordBank::WordBank()
-{
- 
-}
+
 
 //  Created by Jorge Montes on 12/3/25.
 //
