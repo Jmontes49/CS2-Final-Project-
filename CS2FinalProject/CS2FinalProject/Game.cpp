@@ -2,6 +2,9 @@
 //  Game.cpp
 //  CS2FinalProject
 //
+//  TypingGame runs one typing session, tracks the last session stats,
+//  and can save results to a score file used by the Scoreboard.
+//
 
 #include "Game.h"
 #include <iostream>
@@ -32,7 +35,8 @@ void TypingGame::resetLastSession()
 
 void TypingGame::loadWordsFromFile(const std::string& filename)
 {
-    
+    // WordBank currently uses built-in word lists.
+    // This function exists because main() calls it.
     std::cout << "Using built-in word lists." << std::endl;
 }
 
@@ -47,7 +51,7 @@ void TypingGame::computeStats(int correct, int mistakes, double seconds)
 
     if (totalWords > 0)
     {
-       
+        // Make correct a double by multiplying by 1.0
         lastAccuracy = (correct * 1.0) / totalWords * 100.0;
     }
     else
@@ -68,7 +72,7 @@ void TypingGame::computeStats(int correct, int mistakes, double seconds)
 
 void TypingGame::run()
 {
-    
+    // Clear leftover newline from menu choice input
     std::cin.ignore(1000, '\n');
 
     int difficulty;
@@ -165,7 +169,7 @@ void TypingGame::saveResults(const std::string& scoreFile) const
         return;
     }
 
-   
+    // Format expected by Scoreboard: rounds correct mistakes accuracy
     out << lastRounds << " "
         << lastCorrect << " "
         << lastMistakes << " "
@@ -173,4 +177,3 @@ void TypingGame::saveResults(const std::string& scoreFile) const
 
     std::cout << "Results saved to " << scoreFile << std::endl;
 }
-
